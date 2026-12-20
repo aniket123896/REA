@@ -236,11 +236,8 @@ export default function ListingsPage() {
                 </button>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-                <label
-                  htmlFor="filter-max-price"
-                  style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--navy-900)', display: 'flex', alignItems: 'center', gap: 8 }}
-                >
+              <div className="max-rate-group">
+                <label htmlFor="filter-max-price" className="max-rate-label">
                   Max Rate: <span style={{ color: 'var(--green-700)' }}>₹{maxPrice}/hr</span>
                   <input
                     id="filter-max-price"
@@ -250,7 +247,6 @@ export default function ListingsPage() {
                     step={5}
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(Number(e.target.value))}
-                    style={{ accentColor: 'var(--navy-900)' }}
                   />
                 </label>
 

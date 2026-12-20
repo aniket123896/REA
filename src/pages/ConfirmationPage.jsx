@@ -117,7 +117,7 @@ export default function ConfirmationPage() {
               <div style={{ fontSize: '0.75rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Unique Booking ID
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 4 }}>
+              <div className="ticket-id-row">
                 <span className="ticket-id">{booking.id}</span>
                 <button
                   type="button"
@@ -204,7 +204,7 @@ export default function ConfirmationPage() {
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              <div className="ticket-qr-wrap">
                 <DeterministicPassPattern seed={booking.id} />
                 <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                   DEMO PASS ID

@@ -197,7 +197,7 @@ export default function MyBookingsPage() {
                         </p>
                       </div>
 
-                      <div style={{ textAlign: 'right' }}>
+                      <div className="booking-card-price">
                         <div className="meta-label">Total Charges</div>
                         <div
                           style={{
@@ -250,7 +250,7 @@ export default function MyBookingsPage() {
                           : `Booked on ${new Date(booking.createdAt).toLocaleString('en-IN')}`}
                       </span>
 
-                      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                      <div className="booking-actions-group">
                         <Link to={`/confirmation/${booking.id}`} className="btn btn-outline btn-sm">
                           <Eye size={15} />
                           View Pass

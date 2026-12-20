@@ -220,7 +220,7 @@ export default function BookingPage() {
   const notFound = id && !getLocationById(id);
 
   return (
-    <section className="section" style={{ paddingTop: 28 }}>
+    <section className="section has-mobile-bar" style={{ paddingTop: 28 }}>
       <div className="container">
         <div style={{ marginBottom: 16 }}>
           <Link to="/listings" className="btn btn-ghost btn-sm" style={{ paddingLeft: 0 }}>
@@ -241,7 +241,7 @@ export default function BookingPage() {
 
         {/* Location Banner */}
         <div className="location-hero-bar">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
+          <div className="location-hero-inner">
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
                 <span className="pill" style={{ background: 'rgba(52, 211, 153, 0.18)', color: '#6ee7b7', border: '1px solid rgba(52, 211, 153, 0.35)' }}>
@@ -273,7 +273,7 @@ export default function BookingPage() {
               </div>
             </div>
 
-            <div style={{ textAlign: 'right' }}>
+            <div className="location-hero-rate">
               <div style={{ fontSize: '0.76rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 {vehicleType} Hourly Rate
               </div>
@@ -569,6 +569,21 @@ export default function BookingPage() {
               </div>
             </div>
           </aside>
+
+          {/* Mobile Sticky Bottom Bar */}
+          <div className="mobile-booking-bar no-print">
+            <div className="mobile-booking-bar-info">
+              <div className="mobile-booking-bar-label">
+                {selectedSlot ? `Bay ${selectedSlot.label}` : 'No slot selected'} ·{' '}
+                {hours > 0 ? formatDuration(hours) : '0 hrs'}
+              </div>
+              <div className="mobile-booking-bar-price">{formatCurrency(totalPrice)}</div>
+            </div>
+            <button type="submit" className="btn btn-accent">
+              Confirm Booking
+              <CheckCircle2 size={16} />
+            </button>
+          </div>
         </form>
       </div>
     </section>
